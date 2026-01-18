@@ -1,0 +1,13 @@
+model ContourPoint {
+  point_id        String    @id @default(uuid())         
+  field_id        String                                  
+  longitude       Decimal   @db.Decimal(12,6)            // X 
+  latitude        Decimal   @db.Decimal(12,6)            // Y 
+  z               Decimal?  @db.Decimal(12,6) @default(0) // Z coordinate, defaults to 0
+
+  // Relations
+  field     Field    @relation(fields: [field_id], references: [field_id], onDelete: Cascade)
+  @@map("contour_points")
+  @@index([field_id])          // Fast contour retrieval per field
+  @@index([longitude, latitude])              // Critical for spatial queries
+}

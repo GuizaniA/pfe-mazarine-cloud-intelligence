@@ -1,0 +1,15 @@
+model InterventionReport {
+    report_id           String     @id @default(uuid())
+    intervention_id     String     @unique
+    actual_start        DateTime?
+    actual_end          DateTime?
+    actual_cost         Decimal?  
+    photo_before        String?      @db.VarChar(255) 
+    photo_after         String?      @db.VarChar(255)
+    summary             String      @db.Text
+    created_at          DateTime    @default(now())
+    //relations
+
+    intervention Intervention @relation(fields: [intervention_id],references: [intervention_id],onDelete: Cascade) 
+    @@map("interventionReports")
+} 

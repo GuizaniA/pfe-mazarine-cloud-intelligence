@@ -1,0 +1,6 @@
+/Backend/generated/prisma
+/Backend/node_modules/
+/Backend/.env
+/Backend/logs/access.log
+/Frontend/node_modules/
+/Frontend/.env

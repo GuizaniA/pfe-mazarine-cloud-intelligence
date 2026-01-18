@@ -1,0 +1,16 @@
+model UploadRecord {
+  upload_id           String     @id @default(uuid())
+  user_id             String?
+  file_name           String     @db.VarChar(255)
+  s3_key              String     @db.VarChar(255) 
+  upload_at           DateTime   @default(now())
+  checksum            String     @unique @db.VarChar(64)
+
+  //relations
+  user             User? @relation(fields: [user_id],references: [user_id], onDelete: SetNull)
+  measurements     Measurement[]
+
+  @@index([user_id])
+  @@map("uploadRecords") 
+
+}

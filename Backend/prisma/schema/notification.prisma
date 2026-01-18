@@ -1,0 +1,14 @@
+model Notification {
+    notification_id     String     @id @default(uuid())
+    user_id             String
+    message             String     @db.Text
+    event_type          String     @db.VarChar(50)
+    event_timestamp     DateTime   @default(now())
+    is_read             Boolean    @default(false)
+   
+
+    //relations
+    user   User  @relation(fields: [user_id],references: [user_id],onDelete: Cascade)  
+    @@map("notifications")
+
+}

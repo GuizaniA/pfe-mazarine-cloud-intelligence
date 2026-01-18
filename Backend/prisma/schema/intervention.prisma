@@ -1,0 +1,36 @@
+enum InterventionStatus {
+  PENDING     // Awaiting approval
+  APPROVED    // Ready to execute
+  COMPLETED   // Successfully done
+  CANCELLED   // Aborted 
+  REJECTED    // Denied during approval
+
+}
+
+
+model Intervention {
+    intervention_id     String                @id @default(uuid())
+    well_id             String
+    scheduled_start     DateTime
+    scheduled_end       DateTime
+    cost_estimate       Decimal?              
+    requested_by        String
+    processed_by        String?
+    processed_at        DateTime?
+    status              InterventionStatus    @default(PENDING)
+    affects_production  Boolean?              @default(false)
+    planned_well_status WellStatus  
+    type                String?               @db.VarChar(50)
+    description         String                @db.Text 
+    created_at          DateTime              @default(now())
+    updated_at          DateTime              @updatedAt
+
+    //relations
+    well          Well        @relation(fields: [well_id],references: [well_id],onDelete: Restrict)
+    requester     User        @relation("UserRequestedInterventions",fields: [requested_by],references: [user_id],onDelete: Restrict)
+    processor     User?       @relation("UserProcessedInterventions",fields: [processed_by],references: [user_id],onDelete: Restrict)
+    interventionReport  InterventionReport? 
+    
+    @@index([well_id])
+    @@map("interventions")
+} 

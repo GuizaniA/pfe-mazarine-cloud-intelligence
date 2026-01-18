@@ -1,0 +1,27 @@
+model User {
+    user_id          String     @id  @default(uuid())
+    email            String     @unique @db.VarChar(100)
+    first_name       String?    @db.VarChar(50)
+    last_name        String?    @db.VarChar(50)
+    phone            String?    @db.VarChar(50)
+    password_hash    String?    @db.VarChar(255)
+    sso_provider_id  String?    @unique
+    job_title        String?    @db.VarChar(100)
+    is_active        Boolean    @default(true)  
+    field_id         String?     
+    token_version    Int        @default(0)
+    created_at       DateTime   @default(now()) 
+    updated_at       DateTime   @updatedAt  
+    
+    //relations
+    roles                    Role[]
+    groups                   Group []  
+    uploads                  UploadRecord[]           
+    requestedInterventions   Intervention[]     @relation("UserRequestedInterventions")
+    approvedInterventions    Intervention[]     @relation("UserProcessedInterventions")
+    field                    Field?             @relation(fields: [field_id],references: [field_id],onDelete: Restrict)
+    notifications            Notification[]
+    measurements             Measurement[]  
+
+    @@map("users") 
+}

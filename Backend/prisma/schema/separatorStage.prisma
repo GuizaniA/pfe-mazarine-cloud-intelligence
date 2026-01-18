@@ -1,0 +1,14 @@
+model SeparatorStage {
+    stage_id      String   @id @default(uuid())
+    well_id       String?  @unique
+    name          String   @unique
+    sequence      Int      
+    description   String?
+
+    //relations
+     measurements Measurement[]
+     well          Well?     @relation(fields: [well_id], references: [well_id], onDelete: Restrict)
+
+
+    @@map("separatorStages")
+}

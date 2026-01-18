@@ -1,0 +1,13 @@
+model Group{
+    group_id         String     @id @default(uuid())
+    external_id      String?     @unique @db.VarChar(100)
+    name             String     @unique @db.VarChar(100)
+    description      String?    @db.VarChar(255) 
+
+
+    //relations
+    users User[]
+    roles Role []
+
+    @@map("groups") 
+}

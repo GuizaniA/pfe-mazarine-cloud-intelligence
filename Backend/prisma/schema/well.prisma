@@ -1,0 +1,38 @@
+enum WellStatus {
+  NEW         //for default value
+  DRILLING    // Currently drilling operations
+  COMPLETED   // Drilling completed, initial setup done
+  PRODUCING   // Actively producing oil/gas
+  SHUT_IN     // Temporarily shut-in for maintenance or issues
+  ABANDONED   // Permanently abandoned
+  MAINTENANCE // Undergoing maintenance intervention
+
+}
+
+
+
+model Well {
+    well_id        String        @id @default(uuid())
+    field_id       String        
+    name           String        @db.VarChar(100)
+    longitude      Decimal       @db.Decimal(9,6)
+    latitude       Decimal       @db.Decimal(9,6)
+    status         WellStatus    @default(NEW)
+    drilled_at     DateTime?     
+    reservoir      String?       @db.VarChar(100)
+
+    //relations
+    forecastResults     ForecastResult[]
+    interventions       Intervention[]
+    records             ProductionRecord[]
+    measurements        Measurement[]
+    separatorStages SeparatorStage[]
+   
+    field Field @relation(fields: [field_id], references: [field_id],onDelete: Restrict)
+
+     @@map("wells")  
+     @@index([field_id])          
+     @@index([status])           
+     @@index([longitude, latitude])             
+    
+}

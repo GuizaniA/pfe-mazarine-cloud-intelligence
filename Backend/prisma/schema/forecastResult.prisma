@@ -1,0 +1,50 @@
+enum ForecastMode {
+  STUB
+  SAGEMAKER
+}
+
+enum ForecastStatus {
+  QUEUED
+  RUNNING
+  FAILED
+  COMPLETED
+}
+
+
+
+model ForecastResult {
+  forecast_id         String      @id @default(uuid())
+  well_id             String      
+  forecast_date       DateTime     
+  predicted_oil       Decimal     @db.Decimal(12,3)
+  predicted_gas       Decimal     @db.Decimal(12,3)
+  predicted_water     Decimal     @db.Decimal(12,3)
+  upper_bound         Decimal     @db.Decimal(12,3)  
+  lower_bound         Decimal     @db.Decimal(12,3)
+  gas_lower_bound     Decimal?    @db.Decimal(12,3)
+  gas_upper_bound     Decimal?    @db.Decimal(12,3)
+  water_lower_bound   Decimal?    @db.Decimal(12,3)
+  water_upper_bound   Decimal?    @db.Decimal(12,3)
+  model_used          String      @db.VarChar(100)
+  run_timestamp       DateTime    
+
+  horizon_days  Int?
+  train_start   DateTime         @db.Date
+  train_end     DateTime         @db.Date
+  mode              ForecastMode?
+  status            ForecastStatus
+  started_at        DateTime?
+  completed_at      DateTime?
+  error             String?          @db.Text
+
+
+  //relations 
+  well Well @relation(fields: [well_id],references: [well_id],onDelete: Restrict)
+
+
+  @@unique([well_id, forecast_date, run_timestamp, mode], name: "uniq_well_date_run_mode")
+  @@index([well_id, forecast_date]) 
+  @@index([well_id, run_timestamp])  
+  @@map("forecastResults")
+
+}

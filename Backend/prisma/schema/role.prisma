@@ -1,0 +1,13 @@
+model Role {
+  role_id           String    @id @default(uuid())
+  name              String    @unique   @db.VarChar(50)
+  description       String    @db.VarChar(255)
+
+  //relation 
+  permissions       Permission[]
+  users             User[]
+  groups            Group[]
+
+  @@map("roles") 
+
+}

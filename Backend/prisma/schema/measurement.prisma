@@ -1,0 +1,42 @@
+enum MeasurementSource {
+    UPLOAD
+    MANUAL
+
+}
+
+model Measurement {
+    measurement_id  String  @id @default(uuid())
+    well_id         String?
+    user_id         String?
+    stage_id        String
+    upload_id       String?
+    source          MeasurementSource
+    timestamp       DateTime
+    pressure        Decimal       @db.Decimal(12,3)
+    temperature     Decimal       @db.Decimal(12,3)
+    oil_flow        Decimal       @db.Decimal(12,3)
+    water_flow      Decimal       @db.Decimal(12,3)
+    gas_flow_raw    Decimal?      @db.Decimal(12,3)
+    gas_rate_Sm3    Decimal       @db.Decimal(12,3)
+    gas_rate_SCF    Decimal?      @db.Decimal(12,3)
+    ambient_temp_f  Decimal?      @db.Decimal(12,3)
+    pressure_psig   Decimal?      @db.Decimal(12,3)
+    temp_f          Decimal?      @db.Decimal(12,3)
+    oil_rate        Decimal?      @db.Decimal(12,3)
+    water_rate      Decimal?      @db.Decimal(12,3)
+    created_at      DateTime      @default(now())
+    calendar_day    DateTime      @db.Date
+
+    //relations
+
+    separator_stage    SeparatorStage @relation(fields: [stage_id],references: [stage_id],onDelete: Restrict)
+    well               Well?           @relation(fields: [well_id],references: [well_id],onDelete: Restrict)
+    user               User?           @relation(fields: [user_id],references: [user_id],onDelete: SetNull)
+    upload             UploadRecord?   @relation(fields: [upload_id],references: [upload_id],onDelete: Cascade)
+
+    @@unique([upload_id, well_id, stage_id, timestamp])
+    @@index([well_id,timestamp,upload_id,stage_id])
+    @@index([well_id, calendar_day])
+    @@map("measurements")
+           
+}

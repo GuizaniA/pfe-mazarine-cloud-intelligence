@@ -1,0 +1,16 @@
+
+model Field {
+  field_id      String          @id @default(uuid())
+  name          String          @db.VarChar(100)
+  grant_date    DateTime        @default(now())
+  area          Decimal?        @db.Decimal(12,3)
+  location      String?         @db.VarChar(100)
+  
+  //relations
+  contourPoints ContourPoint[]
+  wells         Well[] 
+  users         User[]
+
+   @@map("fields") 
+  
+}

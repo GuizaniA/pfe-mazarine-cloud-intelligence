@@ -1,0 +1,9 @@
+model Permission {
+    permission_id String    @id @default(uuid())
+    name          String    @db.VarChar(100)
+    description   String    @db.VarChar(100)
+    //relation
+    roles         Role[]
+    @@unique([name])
+    @@map("permissions")
+}
